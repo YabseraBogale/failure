@@ -13,6 +13,8 @@ import (
 func Web(route *routing.Router, cfg *config.Config) {
 	route.Get("/", welcome.Show)
 
+	route.Get("/welcome", welcome.Show)
+
 	route.Fallback(func(*web.Request) *web.Response {
 		return web.Abort(http.StatusNotFound)
 	})
